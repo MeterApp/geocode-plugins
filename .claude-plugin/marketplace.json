@@ -2,7 +2,7 @@
   "$schema": "https://code.claude.com/schemas/marketplace.json",
   "name": "geocode",
   "owner": {
-    "name": "Geocode AI by Meter",
+    "name": "Meter",
     "email": "jonathan@geocodeai.dev",
     "url": "https://meterapp.co"
   },
