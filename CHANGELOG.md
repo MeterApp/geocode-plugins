@@ -2,8 +2,8 @@
 
 ## 0.6.6
 
-- The repository no longer ships an AGENTS.md: the Claude plugin directory refuses
-  instruction files for Claude outside skills/. No tool, skill or sign-in change.
+- The published repository no longer carries an `AGENTS.md`: the Claude plugin directory
+  refuses CLAUDE.md and AGENTS.md files in a plugin. No tool, skill or sign-in change.
 
 ## 0.6.5
 
