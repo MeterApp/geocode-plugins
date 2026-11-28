@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.6
+
+- The repository no longer ships an AGENTS.md: the Claude plugin directory refuses
+  instruction files for Claude outside skills/. No tool, skill or sign-in change.
+
 ## 0.6.5
 
 - The description in every manifest now starts with what you get: "The exact boundary of
