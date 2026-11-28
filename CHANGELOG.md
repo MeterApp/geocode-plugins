@@ -3,10 +3,7 @@
 ## 0.6.6
 
 - The repository no longer ships an AGENTS.md: the Claude plugin directory refuses
-  instruction files for Claude outside skills/.
-- Author, marketplace owner and Codex developer read "Meter", the publisher the
-  directory accepts for MeterApp (it refused "Geocode AI by Meter" as a name that
-  may be confused with another publisher). No tool, skill or sign-in change.
+  instruction files for Claude outside skills/. No tool, skill or sign-in change.
 
 ## 0.6.5
 
