@@ -25,8 +25,8 @@ instant.
    call. Never loop one call per point.
 5. **Several boundaries as one shape → union.** `union_boundaries` with the ids
    you got from search or children.
-6. **Files.** `export_boundary` (or `get_boundary` with a `format`) returns other
-   formats when the human wants a file.
+6. **Files.** `get_boundary` answers GeoJSON; `export_boundary` returns kml, wkt,
+   svg, gml or geojson as a file when the human wants one.
 
 ## Ids
 
@@ -70,7 +70,7 @@ public, so never include keys, personal or customer data.
 
 ```bash
 npx @meterapp/geocode search "Alameda County"
-npx @meterapp/geocode get r396499 --format geojson > alameda.geojson
+npx @meterapp/geocode get r396499 > alameda.geojson
 npx @meterapp/geocode reverse 37.8 -122.27
 npx @meterapp/geocode children r396499
 npx @meterapp/geocode feedback --kind feature --q postcode
