@@ -2,20 +2,20 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "geocode",
   "displayName": "Geocode AI",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "The exact boundary of any place on Earth, for your agent: look up a country, state, county, city, district or postcode by name or point and get its polygon as GeoJSON, list what is inside it, test points against it, merge several, or describe an area in plain words and get one validated polygon back.",
   "author": {
     "name": "Geocode AI by Meter",
     "email": "jonathan@geocodeai.dev",
     "url": "https://meterapp.co"
   },
-  "homepage": "https://geocodeai.dev/llms.txt",
+  "homepage": "https://geocodeai.dev/docs/plugins?ref=plugin",
   "repository": "https://github.com/MeterApp/geocode-plugins",
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://geocodeai.dev/privacy",
   "termsOfServiceUrl": "https://geocodeai.dev/terms",
-  "supportUrl": "https://geocodeai.dev/llms.txt",
+  "supportUrl": "https://geocodeai.dev/feedback?ref=plugin",
   "keywords": [
     "geocoding",
     "boundaries",

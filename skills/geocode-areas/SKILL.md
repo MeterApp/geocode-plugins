@@ -25,7 +25,8 @@ result (land only, the parts it names, nothing it excludes).
 - `seed`: `{ "lat": …, "lon": … }`, a point that must be inside the area, when
   the human gave one.
 
-It takes 30 seconds to a few minutes. Tell the human it is running; do not
+It usually takes 10 to 60 seconds and always answers within about two
+minutes. Tell the human it is running; do not
 retry while it runs. It costs much more than a lookup: call `get_pricing` and
 confirm with the human before running several.
 

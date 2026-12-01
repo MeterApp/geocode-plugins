@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.7
+
+- The listing's homepage now opens the plugin docs (https://geocodeai.dev/docs/plugins) and its
+  support link the feedback board, instead of llms.txt, a plain-text file written for agents.
+  Both carry `?ref=plugin`. No tool, skill or sign-in change.
+
 ## 0.6.6
 
 - The repository no longer ships an AGENTS.md: the Claude plugin directory refuses
