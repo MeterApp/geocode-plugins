@@ -25,8 +25,13 @@ instant.
    call. Never loop one call per point.
 5. **Several boundaries as one shape → union.** `union_boundaries` with the ids
    you got from search or children.
-6. **Files.** `get_boundary` answers GeoJSON; `export_boundary` returns kml, wkt,
-   svg, gml or geojson as a file when the human wants one.
+6. **Showing a boundary.** `get_boundary` is the call for "show me", "get the
+   boundary of" and "as GeoJSON": it returns the GeoJSON Feature, and apps with
+   inline UI (ChatGPT, Claude) draw it on a map.
+7. **Files.** `export_boundary` only when the human asks for a file or a format
+   (kml, wkt, svg, gml, geojson). It returns a `url` on our CDN: give that link
+   to the human to download. Do not fetch it yourself (your sandbox may have no
+   network) and never report the export as failed because you could not open it.
 
 ## Ids
 

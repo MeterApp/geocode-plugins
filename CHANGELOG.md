@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.8
+
+- The Alameda County suggested prompt now asks for a map ("Show Alameda County, California,
+  on a map.") instead of GeoJSON, in Codex and in the boundaries skill. The skill tells the
+  agent to show a boundary with `get_boundary`, which draws it on a map where the app can,
+  and to use `export_boundary` only when the human asks for a file, handing them its `url`
+  as a download link rather than fetching it. No tool or sign-in change.
+
 ## 0.6.7
 
 - The listing's homepage now opens the plugin docs (https://geocodeai.dev/docs/plugins) and its
