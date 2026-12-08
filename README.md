@@ -67,6 +67,34 @@ browser sign-in (free) and Codex keeps the connection.
 
 Plus the hosted MCP server (`.mcp.json`), whose tools are the API's ops.
 
+## Browse boundaries
+
+Every cached boundary has a public page with its map, hierarchy and facts:
+[all boundaries](https://geocodeai.dev/boundaries), or by country:
+[United States](https://geocodeai.dev/boundaries/in/us) ·
+[Canada](https://geocodeai.dev/boundaries/in/ca) ·
+[Mexico](https://geocodeai.dev/boundaries/in/mx) ·
+[Brazil](https://geocodeai.dev/boundaries/in/br) ·
+[France](https://geocodeai.dev/boundaries/in/fr) ·
+[Germany](https://geocodeai.dev/boundaries/in/de) ·
+[Spain](https://geocodeai.dev/boundaries/in/es) ·
+[Italy](https://geocodeai.dev/boundaries/in/it) ·
+[Netherlands](https://geocodeai.dev/boundaries/in/nl) ·
+[India](https://geocodeai.dev/boundaries/in/in) ·
+[China](https://geocodeai.dev/boundaries/in/cn) ·
+[Indonesia](https://geocodeai.dev/boundaries/in/id) ·
+[Australia](https://geocodeai.dev/boundaries/in/au).
+
+Popular pages:
+[United States](https://geocodeai.dev/boundaries/r148838/united-states) ·
+[California](https://geocodeai.dev/boundaries/r165475/california) ·
+[New York](https://geocodeai.dev/boundaries/r61320/new-york) ·
+[United Kingdom](https://geocodeai.dev/boundaries/r62149/united-kingdom) ·
+[Greater London](https://geocodeai.dev/boundaries/r175342/greater-london) ·
+[Germany](https://geocodeai.dev/boundaries/r51477/germany) ·
+[Paris](https://geocodeai.dev/boundaries/r7444/paris) ·
+[Tokyo](https://geocodeai.dev/boundaries/r1543125/tokyo).
+
 ## What it sends and fetches
 
 The plugin has no local code: its skills are instructions, and every tool call

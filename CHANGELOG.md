@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.9
+
+- The boundaries skill now sends street addresses and businesses, one or a list, to
+  `geocode_addresses` in a single call (point plus country, state, county and city), and
+  tells the agent never to call `search_boundaries` per address, which does not geocode
+  them. No tool or sign-in change.
+
 ## 0.6.8
 
 - The Alameda County suggested prompt now asks for a map ("Show Alameda County, California,

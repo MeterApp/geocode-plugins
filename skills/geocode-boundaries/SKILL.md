@@ -1,6 +1,6 @@
 ---
 name: geocode-boundaries
-description: Look up administrative boundaries anywhere in the world with Geocode AI and work with their polygons - find a country, state, county, city, district or postcode by name, get its polygon as GeoJSON, find every boundary containing a coordinate (reverse), list what is inside a boundary (children), check which zone each of many points falls in (contains), and merge several boundaries into one shape (union). Use for "get the boundary/polygon/shape of X", "which county is this point in", "list the counties of Y", "is this address inside Z", service areas built from named places, and map data for a page or a notebook; do not use for a described area that is not one named place (geocode-areas) or for writing code against the API (geocode-api).
+description: Look up administrative boundaries anywhere in the world with Geocode AI and work with their polygons - find a country, state, county, city, district or postcode by name, get its polygon as GeoJSON, find every boundary containing a coordinate (reverse), list what is inside a boundary (children), check which zone each of many points falls in (contains), merge several boundaries into one shape (union), and geocode a list of street addresses or businesses to their point and county/city (addresses). Use for "get the boundary/polygon/shape of X", "which county is this point in", "which county/city is each of these addresses in", "list the counties of Y", "is this address inside Z", service areas built from named places, and map data for a page or a notebook; do not use for a described area that is not one named place (geocode-areas) or for writing code against the API (geocode-api).
 ---
 
 # Geocode AI: boundaries
@@ -16,19 +16,27 @@ instant.
    ("Alameda County, California", "Paris, France"). Pick the result whose admin
    level and parents match what the human meant, then call `get_boundary` with
    its `id` for the polygon. Never guess or construct an id.
-2. **A coordinate → reverse.** `reverse_boundaries` with `lat` and `lon`
+2. **Street addresses or businesses → geocode_addresses.** One address or a
+   list ("350 Fifth Avenue, New York, NY 10118", a customer list, store
+   locations): send the whole list to `geocode_addresses` in one call (add
+   `country` when they share one). Each comes back with its point and the
+   country, state, county and city containing it, with ids for `get_boundary`.
+   `search_boundaries` does not geocode an address: never call it per address.
+   Write each address in full with its town; a new address takes about a
+   second, so a long list takes a while.
+3. **A coordinate → reverse.** `reverse_boundaries` with `lat` and `lon`
    returns every boundary containing the point, from country down to
    neighbourhood. Use it for "which city/county/state is this in".
-3. **Inside a boundary → children.** `list_children` with the parent's id
+4. **Inside a boundary → children.** `list_children` with the parent's id
    (states of a country, counties of a state, districts of a city).
-4. **Many points → contains.** `contains_points` takes a batch of points in one
+5. **Many points → contains.** `contains_points` takes a batch of points in one
    call. Never loop one call per point.
-5. **Several boundaries as one shape → union.** `union_boundaries` with the ids
+6. **Several boundaries as one shape → union.** `union_boundaries` with the ids
    you got from search or children.
-6. **Showing a boundary.** `get_boundary` is the call for "show me", "get the
+7. **Showing a boundary.** `get_boundary` is the call for "show me", "get the
    boundary of" and "as GeoJSON": it returns the GeoJSON Feature, and apps with
    inline UI (ChatGPT, Claude) draw it on a map.
-7. **Files.** `export_boundary` only when the human asks for a file or a format
+8. **Files.** `export_boundary` only when the human asks for a file or a format
    (kml, wkt, svg, gml, geojson). It returns a `url` on our CDN: give that link
    to the human to download. Do not fetch it yourself (your sandbox may have no
    network) and never report the export as failed because you could not open it.
@@ -42,7 +50,7 @@ comes back. Reuse ids already in the conversation instead of searching again.
 ## Costs and limits
 
 Searching and browsing (search, children) are free. A polygon, a reverse lookup
-or a point batch costs one unit. Call `get_pricing` for current plans; never
+or a point batch costs one unit; `geocode_addresses` is charged per address. Call `get_pricing` for current plans; never
 quote prices from memory. Without a key only public tools work. If a call
 returns `unauthorized`, tell the human to sign in: in Claude Code `/mcp` opens
 the Geocode AI sign-in in the browser; in Codex the human runs
@@ -78,6 +86,7 @@ npx @meterapp/geocode search "Alameda County"
 npx @meterapp/geocode get r396499 > alameda.geojson
 npx @meterapp/geocode reverse 37.8 -122.27
 npx @meterapp/geocode children r396499
+npx @meterapp/geocode geocode-addresses --addresses '["350 Fifth Avenue, New York, NY 10118"]' --country US
 npx @meterapp/geocode feedback --kind feature --q postcode
 npx @meterapp/geocode upvote 12
 npx @meterapp/geocode request "Export as Shapefile" --details "ArcGIS import"
