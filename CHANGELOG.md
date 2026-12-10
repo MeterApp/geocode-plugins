@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.10
+
+- "What it sends and fetches" now covers `geocode_addresses`: the address text goes to
+  OpenStreetMap's Nominatim when it is new and is cached by its text, with no link to who
+  asked. The boundaries skill sends only addresses the human asked to locate, and only the
+  address text, never other columns of a list. No tool or sign-in change.
+
 ## 0.6.9
 
 - The boundaries skill now sends street addresses and businesses, one or a list, to

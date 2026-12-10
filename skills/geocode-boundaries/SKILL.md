@@ -16,10 +16,11 @@ instant.
    ("Alameda County, California", "Paris, France"). Pick the result whose admin
    level and parents match what the human meant, then call `get_boundary` with
    its `id` for the polygon. Never guess or construct an id.
-2. **Street addresses or businesses → geocode_addresses.** One address or a
-   list ("350 Fifth Avenue, New York, NY 10118", a customer list, store
-   locations): send the whole list to `geocode_addresses` in one call (add
-   `country` when they share one). Each comes back with its point and the
+2. **Street addresses or businesses → geocode_addresses.** When the human asks
+   to locate addresses they gave you ("350 Fifth Avenue, New York, NY 10118",
+   store locations): send the whole list to `geocode_addresses` in one call (add
+   `country` when they share one). Send only the address text, never names,
+   emails or other columns of a list, and only addresses the human asked about. Each comes back with its point and the
    country, state, county and city containing it, with ids for `get_boundary`.
    `search_boundaries` does not geocode an address: never call it per address.
    Write each address in full with its town; a new address takes about a

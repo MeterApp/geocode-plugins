@@ -106,6 +106,11 @@ metadata, GeoJSON polygons, download links for exports, or account details.
 - Boundary lookups are served from Geocode AI's cache of OpenStreetMap and
   Overture Maps data; the cache keeps no link to who asked. Points sent to
   `contains_points` are not stored.
+- Street addresses sent to `geocode_addresses` (the address text only) are
+  looked up in OpenStreetMap's Nominatim, under its usage policy, when Geocode
+  AI has not seen them before. The answer is cached by the address text, with
+  no link to who asked, and reused for 30 days. The skill tells the agent to
+  send only addresses you asked it to locate.
 - Area descriptions are sent to Anthropic's Claude API to plan the area and are
   not kept after the run.
 - For each call the service records the operation, units used and timing
