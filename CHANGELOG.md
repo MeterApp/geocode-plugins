@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.11
+
+- The boundaries and API skills use `reverse_boundaries_batch` for a list of coordinates.
+  Each point gets its own administrative boundaries and available layers in the original order.
+  Testing many points inside one known boundary still uses `contains_points`.
+
 ## 0.6.10
 
 - "What it sends and fetches" now covers `geocode_addresses`: the address text goes to

@@ -105,7 +105,7 @@ metadata, GeoJSON polygons, download links for exports, or account details.
 
 - Boundary lookups are served from Geocode AI's cache of OpenStreetMap and
   Overture Maps data; the cache keeps no link to who asked. Points sent to
-  `contains_points` are not stored.
+  `contains_points` and `reverse_boundaries_batch` are not stored.
 - Street addresses sent to `geocode_addresses` (the address text only) are
   looked up in OpenStreetMap's Nominatim, under its usage policy, when Geocode
   AI has not seen them before. The answer is cached by the address text, with

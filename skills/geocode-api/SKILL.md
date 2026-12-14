@@ -60,7 +60,9 @@ retrying hot. Retry 5xx once with jitter; never retry 4xx unchanged.
 
 - Store boundary ids (`r396499`) in your data, not names; fetch by id.
 - Cache polygons you fetched; boundaries change rarely.
-- Test many points with one `contains_points` call, not a loop.
+- To find each point's country, city or county, use `reverse_boundaries_batch`
+  with `points` in [longitude, latitude] order. It costs one unit per point.
+  To test many points against one boundary, use `contains_points`.
 - `create_area` is slow (up to minutes) and costs much more than a lookup: run
   it once, store the polygon, re-run only when the description changes. Call
   `get_pricing` for current costs.

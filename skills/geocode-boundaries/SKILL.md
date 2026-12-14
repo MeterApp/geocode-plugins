@@ -1,6 +1,6 @@
 ---
 name: geocode-boundaries
-description: Look up administrative boundaries anywhere in the world with Geocode AI and work with their polygons - find a country, state, county, city, district or postcode by name, get its polygon as GeoJSON, find every boundary containing a coordinate (reverse), list what is inside a boundary (children), check which zone each of many points falls in (contains), merge several boundaries into one shape (union), and geocode a list of street addresses or businesses to their point and county/city (addresses). Use for "get the boundary/polygon/shape of X", "which county is this point in", "which county/city is each of these addresses in", "list the counties of Y", "is this address inside Z", service areas built from named places, and map data for a page or a notebook; do not use for a described area that is not one named place (geocode-areas) or for writing code against the API (geocode-api).
+description: Look up administrative boundaries anywhere in the world with Geocode AI and work with their polygons - find a country, state, county, city, district or postcode by name, get its polygon as GeoJSON, find boundaries for a coordinate or list of coordinates (reverse), list what is inside a boundary (children), test points against one known zone (contains), merge several boundaries into one shape (union), and geocode a list of street addresses or businesses to their point and county/city (addresses). Use for "get the boundary/polygon/shape of X", "which county is this point in", "which county/city is each of these addresses in", "list the counties of Y", "is this address inside Z", service areas built from named places, and map data for a page or a notebook; do not use for a described area that is not one named place (geocode-areas) or for writing code against the API (geocode-api).
 ---
 
 # Geocode AI: boundaries
@@ -27,10 +27,13 @@ instant.
    second, so a long list takes a while.
 3. **A coordinate → reverse.** `reverse_boundaries` with `lat` and `lon`
    returns every boundary containing the point, from country down to
-   neighbourhood. Use it for "which city/county/state is this in".
+   neighbourhood. For a list, send only the requested [longitude, latitude]
+   pairs in `points` to `reverse_boundaries_batch`. Keep input order. Report
+   `layers_only` and `not_found` rows as missing administrative matches.
+   Neither lookup gives a street address.
 4. **Inside a boundary → children.** `list_children` with the parent's id
    (states of a country, counties of a state, districts of a city).
-5. **Many points → contains.** `contains_points` takes a batch of points in one
+5. **Many points against one known boundary → contains.** `contains_points` takes a batch of points in one
    call. Never loop one call per point.
 6. **Several boundaries as one shape → union.** `union_boundaries` with the ids
    you got from search or children.
@@ -50,8 +53,9 @@ comes back. Reuse ids already in the conversation instead of searching again.
 
 ## Costs and limits
 
-Searching and browsing (search, children) are free. A polygon, a reverse lookup
-or a point batch costs one unit; `geocode_addresses` is charged per address. Call `get_pricing` for current plans; never
+Searching and browsing (search, children) are free. A polygon or a
+`contains_points` batch costs one unit. Both reverse tools cost one unit per
+point, including repeated points. `geocode_addresses` is charged per address. Call `get_pricing` for current plans; never
 quote prices from memory. Without a key only public tools work. If a call
 returns `unauthorized`, tell the human to sign in: in Claude Code `/mcp` opens
 the Geocode AI sign-in in the browser; in Codex the human runs
@@ -86,6 +90,7 @@ public, so never include keys, personal or customer data.
 npx @meterapp/geocode search "Alameda County"
 npx @meterapp/geocode get r396499 > alameda.geojson
 npx @meterapp/geocode reverse 37.8 -122.27
+npx @meterapp/geocode reverse-boundaries-batch --points '[[-122.27,37.8],[13.405,52.52]]'
 npx @meterapp/geocode children r396499
 npx @meterapp/geocode geocode-addresses --addresses '["350 Fifth Avenue, New York, NY 10118"]' --country US
 npx @meterapp/geocode feedback --kind feature --q postcode
