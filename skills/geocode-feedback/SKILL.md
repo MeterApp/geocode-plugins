@@ -9,6 +9,12 @@ Everything here is free. Filing, voting and commenting need a key (or a
 connected account) so each vote is one account; reading needs none. Ask the
 human before you file anything on their behalf, and never invent a review.
 
+## Wrong address matches
+
+With the human’s approval, use `report_issue` even if the call succeeded. Give
+the `request_id` and `op` (`reverse_geocode` or `geocode_addresses`). Describe
+the mismatch and row index. Omit the query, raw coordinates and addresses.
+
 ## A call failed and it looks like our bug
 
 Every response carries `X-Request-Id`; every error body and every MCP tool

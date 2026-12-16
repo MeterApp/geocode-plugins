@@ -1,7 +1,7 @@
 {
   "name": "geocode",
-  "version": "0.6.12",
-  "description": "The exact boundary of any place on Earth, for your agent: look up a country, state, county, city, district or postcode by name or point and get its polygon as GeoJSON, list what is inside it, test points against it, merge several, or describe an area in plain words and get one validated polygon back.",
+  "version": "0.6.13",
+  "description": "Find boundaries by name or point, download GeoJSON polygons, locate street addresses and find the nearest street address to a coordinate where coverage is available. Check points against a zone or describe a custom area in plain language.",
   "author": {
     "name": "Geocode AI by Meter",
     "email": "jonathan@geocodeai.dev",

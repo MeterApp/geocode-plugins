@@ -1,6 +1,6 @@
 ---
 name: geocode-boundaries
-description: Look up administrative boundaries anywhere in the world with Geocode AI and work with their polygons - find a country, state, county, city, district or postcode by name, get its polygon as GeoJSON, find boundaries for a coordinate or list of coordinates (reverse), list what is inside a boundary (children), test points against one known zone (contains), merge several boundaries into one shape (union), and geocode a list of street addresses or businesses to their point and county/city (addresses). Use for "get the boundary/polygon/shape of X", "which county is this point in", "which county/city is each of these addresses in", "list the counties of Y", "is this address inside Z", service areas built from named places, and map data for a page or a notebook; do not use for a described area that is not one named place (geocode-areas) or for writing code against the API (geocode-api).
+description: Look up administrative boundaries anywhere in the world with Geocode AI and work with their polygons - find a country, state, county, city, district or postcode by name, get its polygon as GeoJSON, find the nearest street address to a coordinate (reverse_geocode), find boundaries for one or more coordinates, list what is inside a boundary (children), test points against one known zone (contains), merge several boundaries into one shape (union), and geocode a list of street addresses or businesses to their point and county/city (addresses). Use for "get the boundary/polygon/shape of X", "which county is this point in", "which county/city is each of these addresses in", "list the counties of Y", "is this address inside Z", service areas built from named places, and map data for a page or a notebook; do not use for a described area that is not one named place (geocode-areas) or for writing code against the API (geocode-api).
 ---
 
 # Geocode AI: boundaries
@@ -26,22 +26,29 @@ instant.
    Include a street number and put the town after a comma. Check each status.
    Only `found` identifies an address or place point. A missing index can
    fail the whole list without a charge. Use coordinates if available.
-3. **A coordinate → reverse.** `reverse_boundaries` with `lat` and `lon`
+3. **Coordinates → nearest street address.** Use `reverse_geocode` with
+   `points` in [longitude, latitude] order, even for one point. Include
+   `country` to restrict the search to one country or `max_distance_m` to limit
+   the search radius in meters. Keep input order. For `found`, give
+   `address.formatted` and `distance_m` and describe it as the nearest indexed
+   address. Never infer an apartment, entrance or resident. Flag `ambiguous`,
+   `not_found` and `unsupported` rows without inventing an address.
+4. **Coordinates → containing boundaries.** `reverse_boundaries` with `lat` and `lon`
    returns every boundary containing the point, from country down to
    neighbourhood. For a list, send only the requested [longitude, latitude]
    pairs in `points` to `reverse_boundaries_batch`. Keep input order. Report
    `layers_only` and `not_found` rows as missing administrative matches.
    Neither lookup gives a street address.
-4. **Inside a boundary → children.** `list_children` with the parent's id
+5. **Inside a boundary → children.** `list_children` with the parent's id
    (states of a country, counties of a state, districts of a city).
-5. **Many points against one known boundary → contains.** `contains_points` takes a batch of points in one
+6. **Many points against one known boundary → contains.** `contains_points` takes a batch of points in one
    call. Never loop one call per point.
-6. **Several boundaries as one shape → union.** `union_boundaries` with the ids
+7. **Several boundaries as one shape → union.** `union_boundaries` with the ids
    you got from search or children.
-7. **Showing a boundary.** `get_boundary` is the call for "show me", "get the
+8. **Showing a boundary.** `get_boundary` is the call for "show me", "get the
    boundary of" and "as GeoJSON": it returns the GeoJSON Feature, and apps with
    inline UI (ChatGPT, Claude) draw it on a map.
-8. **Files.** `export_boundary` only when the human asks for a file or a format
+9. **Files.** `export_boundary` only when the human asks for a file or a format
    (kml, wkt, svg, gml, geojson). It returns a `url` on our CDN: give that link
    to the human to download. Do not fetch it yourself (your sandbox may have no
    network) and never report the export as failed because you could not open it.
@@ -55,8 +62,8 @@ comes back. Reuse ids already in the conversation instead of searching again.
 ## Costs and limits
 
 Searching and browsing (search, children) are free. A polygon or a
-`contains_points` batch costs one unit. Both reverse tools cost one unit per
-point, including repeated points. `geocode_addresses` is charged per address. Call `get_pricing` for current plans; never
+`contains_points` batch costs one unit. Reverse lookups cost one unit per
+point, including repeated points and misses. `geocode_addresses` is charged per address. Call `get_pricing` for current plans; never
 quote prices from memory. Without a key only public tools work. If a call
 returns `unauthorized`, tell the human to sign in: in Claude Code `/mcp` opens
 the Geocode AI sign-in in the browser; in Codex the human runs
@@ -77,13 +84,16 @@ and tell the human; never upgrade a plan for them.
 
 ## When the API falls short
 
-If the human needs something the tools cannot do, or a call fails in a way
-that looks like our bug (a 5xx, a boundary that is wrong or missing), use the
-public feedback board. `list_feedback` first; if a matching item exists,
+For a wrong address match, ask permission to file a private `report_issue`.
+Include `request_id`, the operation name as `op`, the row index and what was
+wrong. Leave out raw addresses, coordinates and other personal details.
+
+For a missing feature or boundary error, search with `list_feedback`.
+If a matching item exists, ask before taking any action. You can
 `upvote_feedback` it and add the use case with `comment_on_feedback`.
 Otherwise, with the human's go-ahead, `request_feature` or `report_issue`
-(include the failing call's `request_id` and `op`). All free; the board is
-public, so never include keys, personal or customer data.
+(include the failing call's `request_id` and `op`). Issues are private.
+Feature requests are public. Omit credentials and personal data throughout.
 
 ## CLI equivalents
 
@@ -91,6 +101,7 @@ public, so never include keys, personal or customer data.
 npx @meterapp/geocode search "Alameda County"
 npx @meterapp/geocode get r396499 > alameda.geojson
 npx @meterapp/geocode reverse 37.8 -122.27
+npx @meterapp/geocode reverse-geocode --points '[[-77.03653,38.89768],[4.88514,52.36]]'
 npx @meterapp/geocode reverse-boundaries-batch --points '[[-122.27,37.8],[13.405,52.52]]'
 npx @meterapp/geocode children r396499
 npx @meterapp/geocode geocode-addresses --addresses '["350 Fifth Avenue, New York, NY 10118"]' --country US

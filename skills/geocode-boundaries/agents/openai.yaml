@@ -1,6 +1,6 @@
 interface:
   display_name: "Geocode Boundaries"
-  short_description: "Find boundaries and get their polygons"
+  short_description: "Find boundaries and nearby street addresses"
   default_prompt: "Use $geocode-boundaries to show Alameda County, California, on a map."
 policy:
   allow_implicit_invocation: true

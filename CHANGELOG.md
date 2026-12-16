@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.13
+
+- Use `reverse_geocode` to find the nearest indexed street address and its distance
+  from each coordinate. The skills explain how to flag uncertain matches and report
+  an incorrect result privately without sharing the location.
+
 ## 0.6.12
 
 - Document local address matching, country selection and missing coverage.

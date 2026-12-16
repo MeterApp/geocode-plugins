@@ -60,6 +60,10 @@ retrying hot. Retry 5xx once with jitter; never retry 4xx unchanged.
 
 - Store boundary ids (`r396499`) in your data, not names; fetch by id.
 - Cache polygons you fetched; boundaries change rarely.
+- For the nearest street address, send a list of [longitude, latitude] pairs
+  in `points` to `reverse_geocode` (`POST /v1/addresses/reverse`). Check `status`
+  before reading `address.formatted` and `distance_m`. The original `point` and
+  the indexed `matched_point` can differ. The call costs one unit per input point.
 - To find each point's country, city or county, use `reverse_boundaries_batch`
   with `points` in [longitude, latitude] order. It costs one unit per point.
   To test many points against one boundary, use `contains_points`.

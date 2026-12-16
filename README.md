@@ -58,7 +58,7 @@ browser sign-in (free) and Codex keeps the connection.
 
 | Skill | For |
 |---|---|
-| `geocode-boundaries` | Find boundaries, get polygons, reverse lookups, children, contains, union |
+| `geocode-boundaries` | Find polygons, locate addresses, find nearby street addresses and identify which boundaries contain coordinates |
 | `geocode-areas` | A polygon from a plain-language description or a contract clause |
 | `geocode-api` | Writing code against the REST API, the CLI or MCP |
 | `geocode-billing` | Prices, your plan and usage, checkout and billing-portal links to upgrade or manage it |
@@ -105,7 +105,10 @@ metadata, GeoJSON polygons, download links for exports, or account details.
 
 - Boundary lookups are served from Geocode AI's cache of OpenStreetMap and
   Overture Maps data; the cache keeps no link to who asked. Points sent to
-  `contains_points` and `reverse_boundaries_batch` are not stored.
+  `contains_points`, `reverse_boundaries_batch` and `reverse_geocode` are not stored.
+- Use `reverse_geocode` for the nearest street address to a point in Austria,
+  Canada, Croatia, Iceland, the Netherlands or the US. Results include distance
+  in meters. A nearby address can be across the street.
 - Street addresses sent to `geocode_addresses` (the address text only) are
   looked up in local indexes and, if configured, a private geocoder. No address
   text goes to public Nominatim. Search results can be cached by address
