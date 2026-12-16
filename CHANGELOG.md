@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.12
+
+- Document local address matching, country selection and missing coverage.
+
 ## 0.6.11
 
 - The boundaries and API skills use `reverse_boundaries_batch` for a list of coordinates.

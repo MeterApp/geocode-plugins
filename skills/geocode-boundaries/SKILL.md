@@ -23,8 +23,9 @@ instant.
    emails or other columns of a list, and only addresses the human asked about. Each comes back with its point and the
    country, state, county and city containing it, with ids for `get_boundary`.
    `search_boundaries` does not geocode an address: never call it per address.
-   Write each address in full with its town; a new address takes about a
-   second, so a long list takes a while.
+   Include a street number and put the town after a comma. Check each status.
+   Only `found` identifies an address or place point. A missing index can
+   fail the whole list without a charge. Use coordinates if available.
 3. **A coordinate → reverse.** `reverse_boundaries` with `lat` and `lon`
    returns every boundary containing the point, from country down to
    neighbourhood. For a list, send only the requested [longitude, latitude]
