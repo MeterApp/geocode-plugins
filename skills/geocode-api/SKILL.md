@@ -60,6 +60,10 @@ retrying hot. Retry 5xx once with jitter; never retry 4xx unchanged.
 
 - Store boundary ids (`r396499`) in your data, not names; fetch by id.
 - Cache polygons you fetched; boundaries change rarely.
+- Check `get_coverage` with `GET /v1/coverage?country=GB` for free. Include
+  `need=street_addresses` only for an actual street address lookup. Check
+  `street_addresses` for forward lookup and `reverse_geocoding` for coordinates.
+  Named `places` and administrative `boundaries` have separate availability.
 - For the nearest street address, send a list of [longitude, latitude] pairs
   in `points` to `reverse_geocode` (`POST /v1/addresses/reverse`). Check `status`
   before reading `address.formatted` and `distance_m`. The original `point` and

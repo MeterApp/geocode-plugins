@@ -11,6 +11,13 @@ instant.
 
 ## Workflow
 
+If the country is known, check `get_coverage` before sending locations.
+Use `{"country":"GB","need":"street_addresses"}` for a real street lookup
+and omit `need` for general discovery. Check `street_addresses` or
+`reverse_geocoding` before spending units. A country can have named `places`
+or `boundaries` without street addresses. Explain a gap and avoid sending an
+unsupported list. Only the country is needed to check availability.
+
 1. **Named place → search, then get.** Call `search_boundaries` with the name.
    Add the country or a parent to the query when the name is ambiguous
    ("Alameda County, California", "Paris, France"). Pick the result whose admin
@@ -104,6 +111,7 @@ npx @meterapp/geocode reverse 37.8 -122.27
 npx @meterapp/geocode reverse-geocode --points '[[-77.03653,38.89768],[4.88514,52.36]]'
 npx @meterapp/geocode reverse-boundaries-batch --points '[[-122.27,37.8],[13.405,52.52]]'
 npx @meterapp/geocode children r396499
+npx @meterapp/geocode get-coverage --country US --need street_addresses
 npx @meterapp/geocode geocode-addresses --addresses '["350 Fifth Avenue, New York, NY 10118"]' --country US
 npx @meterapp/geocode feedback --kind feature --q postcode
 npx @meterapp/geocode upvote 12

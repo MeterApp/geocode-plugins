@@ -106,8 +106,9 @@ metadata, GeoJSON polygons, download links for exports, or account details.
 - Boundary lookups are served from Geocode AI's cache of OpenStreetMap and
   Overture Maps data; the cache keeps no link to who asked. Points sent to
   `contains_points`, `reverse_boundaries_batch` and `reverse_geocode` are not stored.
-- Use `reverse_geocode` for the nearest street address to a point in Austria,
-  Canada, Croatia, Iceland, the Netherlands or the US. Results include distance
+- Check `get_coverage` with a country code first. Add `need=street_addresses`
+  for an actual address lookup. Missing coverage checks help prioritize imports.
+- Use `reverse_geocode` for the nearest street address to a point. Results include distance
   in meters. A nearby address can be across the street.
 - Street addresses sent to `geocode_addresses` (the address text only) are
   looked up in local indexes and, if configured, a private geocoder. No address

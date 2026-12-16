@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.14
+
+- Use `get_coverage` to check country coverage before sending address batches or
+  coordinates. The tool reports street address, named place and boundary coverage separately.
+
 ## 0.6.13
 
 - Use `reverse_geocode` to find the nearest indexed street address and its distance
