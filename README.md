@@ -2,8 +2,8 @@
 
 **Website: [geocodeai.dev](https://geocodeai.dev/?ref=plugin)**
 
-The exact boundary of any place on Earth, for Claude Code, Codex, Cursor and any
-agent that reads Agent Skills. Ask for a country, state, county, city, district
+The exact boundary of any place on Earth, for Claude Code, Codex, Cursor,
+Antigravity and any agent that reads Agent Skills. Ask for a country, state, county, city, district
 or postcode by name or point and get its polygon as GeoJSON. List what is inside
 it, test points against it, merge several, or describe an area in plain words
 ("the Bay Area counties except San Jose") and get one validated polygon back.
@@ -28,8 +28,8 @@ or add the marketplace first, then install from it:
 Then use any tool: your agent opens a Geocode AI sign-in in the browser (free)
 and keeps the connection. In Claude Code, `/mcp` shows the connection and signs
 in again if needed. In Codex, run `codex mcp login geocode` once after
-installing (see below). Cursor and the Claude and ChatGPT apps sign in from
-their connector settings.
+installing (see below). Antigravity, Cursor and the Claude and ChatGPT apps
+sign in the same way from their connector settings.
 
 On a machine without a browser, sign in with `npx @meterapp/geocode login`, or
 add the server yourself with `claude mcp add` and your own key as shown at
@@ -50,6 +50,16 @@ Codex does not start the sign-in on its own: until you run
 in" and Codex sessions start without the Geocode AI tools. The login opens the
 browser sign-in (free) and Codex keeps the connection.
 
+**Antigravity**
+
+```bash
+agy plugin install https://github.com/MeterApp/geocode-plugins
+```
+
+Antigravity reads the server from `mcp_config.json` and the skills from
+`skills/`. The first Geocode AI tool call opens the browser sign-in (free),
+and Antigravity keeps the connection.
+
 **Cursor and others**: point the MCP config at
 `https://geocodeai.dev/mcp/account`, or run
 `npx @meterapp/geocode install` to configure Claude Code, Codex and Cursor at once.
@@ -65,7 +75,8 @@ browser sign-in (free) and Codex keeps the connection.
 | `geocode-feedback` | Report bugs with the failing request attached, request features, upvote, follow up, and read or post reviews |
 | `geocode-teams` | Your organization, its members and teams, and the shared file library: save a boundary export and share it with a team |
 
-Plus the hosted MCP server (`.mcp.json`), whose tools are the API's ops.
+Plus the hosted MCP server (`.mcp.json`, and `mcp_config.json` for Antigravity),
+whose tools are the API's ops.
 
 ## Browse boundaries
 

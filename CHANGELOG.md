@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0
+
+- Install in Google Antigravity with
+  `agy plugin install https://github.com/MeterApp/geocode-plugins`. The plugin
+  ships Antigravity's manifest, its MCP server config and a logo; sign-in is the
+  same browser sign-in as every other host. No tool change.
+
 ## 0.6.14
 
 - Use `get_coverage` to check country coverage before sending address batches or

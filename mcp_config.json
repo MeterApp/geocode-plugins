@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "geocode": {
+      "url": "https://geocodeai.dev/mcp/account",
+      "headers": {
+        "X-Geocode-Integration": "plugin"
+      }
+    }
+  }
+}
