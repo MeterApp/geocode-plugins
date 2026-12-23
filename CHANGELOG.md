@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.3
+
+- The boundaries skill gets several polygons as one file with `export_boundaries` instead of one
+  call per boundary.
+
 ## 0.7.2
 
 - The boundaries skill sends a list of place names to `search_boundaries_batch` in one call

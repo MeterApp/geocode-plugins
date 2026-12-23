@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "geocode",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Find boundaries by name or point, download GeoJSON polygons, locate street addresses and find the nearest street address to a coordinate where coverage is available. Check points against a zone or describe a custom area in plain language.",
   "author": {
     "name": "Geocode AI by Meter",

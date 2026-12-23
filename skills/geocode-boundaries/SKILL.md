@@ -66,6 +66,8 @@ unsupported list. Only the country is needed to check availability.
    (kml, wkt, svg, gml, geojson). It returns a `url` on our CDN: give that link
    to the human to download. Do not fetch it yourself (your sandbox may have no
    network) and never report the export as failed because you could not open it.
+   Several boundaries in one file, each kept apart: one `export_boundaries` call
+   with their `ids`, never one call each.
 
 ## Ids
 
