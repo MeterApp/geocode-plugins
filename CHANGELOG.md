@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.2
+
+- The boundaries skill sends a list of place names to `search_boundaries_batch` in one call
+  instead of one search per name.
+
 ## 0.7.1
 
 - The boundaries skill reads `closest` and `inside` when a search finds nothing: the similar

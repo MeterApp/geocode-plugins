@@ -26,6 +26,10 @@ unsupported list. Only the country is needed to check availability.
    Empty `results`? Read `closest` (similar names we hold, in any language) and
    use the one whose parents fit, or `inside` (what we hold in the parent; 0 means
    no other name there will match) before trying another spelling.
+   **A list of places** (counties of a territory, a column of names): one
+   `search_boundaries_batch` call with `names`, and `within` for a parent they
+   share. Confirm `ambiguous` rows with the human; send `ids` to
+   `union_boundaries` for one shape. Never loop one search per name.
 2. **Street addresses or businesses → geocode_addresses.** When the human asks
    to locate addresses they gave you ("350 Fifth Avenue, New York, NY 10118",
    store locations): send the whole list to `geocode_addresses` in one call (add

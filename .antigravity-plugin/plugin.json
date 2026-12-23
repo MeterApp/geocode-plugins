@@ -1,7 +1,7 @@
 {
   "name": "geocode",
   "displayName": "Geocode AI",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Find any administrative boundary by name or point and get its GeoJSON polygon, test points against zones, or describe an area in plain words to get one polygon.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
