@@ -23,6 +23,9 @@ unsupported list. Only the country is needed to check availability.
    ("Alameda County, California", "Paris, France"). Pick the result whose admin
    level and parents match what the human meant, then call `get_boundary` with
    its `id` for the polygon. Never guess or construct an id.
+   Empty `results`? Read `closest` (similar names we hold, in any language) and
+   use the one whose parents fit, or `inside` (what we hold in the parent; 0 means
+   no other name there will match) before trying another spelling.
 2. **Street addresses or businesses → geocode_addresses.** When the human asks
    to locate addresses they gave you ("350 Fifth Avenue, New York, NY 10118",
    store locations): send the whole list to `geocode_addresses` in one call (add

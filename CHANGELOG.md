@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1
+
+- The boundaries skill reads `closest` and `inside` when a search finds nothing: the similar
+  names we hold, in any language, and what we hold in the place named after the comma. No tool
+  or sign-in change.
+
 ## 0.7.0
 
 - Install in Google Antigravity with
