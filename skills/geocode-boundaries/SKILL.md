@@ -5,9 +5,11 @@ description: Look up administrative boundaries anywhere in the world with Geocod
 
 # Geocode AI: boundaries
 
-Tools come from the `geocode` MCP server (or the `geocode` CLI). Boundaries are
-OpenStreetMap administrative areas, cached by Geocode AI, so repeat lookups are
-instant.
+Use the connected `geocode` MCP server for requested lookups. Send Geocode AI
+only the place names, IDs, address text or coordinates needed for the task.
+Never infer a location from the machine or conversation for a demo. For data
+from a file, confirm which rows and location columns the human wants sent
+if that is unclear. Leave other columns and file contents local.
 
 ## Workflow
 
@@ -62,12 +64,12 @@ unsupported list. Only the country is needed to check availability.
 8. **Showing a boundary.** `get_boundary` is the call for "show me", "get the
    boundary of" and "as GeoJSON": it returns the GeoJSON Feature, and apps with
    inline UI (ChatGPT, Claude) draw it on a map.
-9. **Files.** `export_boundary` only when the human asks for a file or a format
-   (kml, wkt, svg, gml, geojson). It returns a `url` on our CDN: give that link
-   to the human to download. Do not fetch it yourself (your sandbox may have no
-   network) and never report the export as failed because you could not open it.
-   Several boundaries in one file, each kept apart: one `export_boundaries` call
-   with their `ids`, never one call each.
+9. **Files.** Both export tools create permanent public download links. Anyone
+   with the link can see the selection. Explain this and confirm a public link
+   is wanted before exporting. Use `export_boundary` for one boundary (kml,
+   wkt, svg, gml, geojson). For several boundaries kept apart in one GeoJSON or
+   KML file, call `export_boundaries` once with their `ids`. Give the returned
+   `url` to the human to download. Do not fetch it or attach credentials.
 
 ## Ids
 
@@ -80,21 +82,21 @@ comes back. Reuse ids already in the conversation instead of searching again.
 Searching and browsing (search, children) are free. A polygon or a
 `contains_points` batch costs one unit. Reverse lookups cost one unit per
 point, including repeated points and misses. `geocode_addresses` is charged per address. Call `get_pricing` for current plans; never
-quote prices from memory. Without a key only public tools work. If a call
-returns `unauthorized`, tell the human to sign in: in Claude Code `/mcp` opens
-the Geocode AI sign-in in the browser; in Codex the human runs
-`codex mcp login geocode` in a terminal and starts a new session; other apps
-sign in from their connector settings. On `quota_exceeded` stop
-and tell the human; never upgrade a plan for them.
+quote prices from memory. The plugin uses host sign-in. If a call returns
+`unauthorized`, ask the human to reconnect. In Claude Code, `/mcp` opens
+the connection settings. In Codex the human runs `codex mcp login geocode`
+in a terminal and starts a new session. Other apps use their connector settings.
+Do not install a CLI or change settings. On `quota_exceeded` stop and tell the
+human. Never upgrade a plan for them.
 
 ## Presenting results
 
 - Say which boundary you used: name, admin level and parent ("Alameda County,
   California, United States, admin level 6"), so the human can catch a wrong
   match before using it.
-- GeoJSON is WGS84 in lon/lat order. Do not paste a huge polygon into chat
-  unless asked; save it to a file (`alameda.geojson`) or summarize it (bbox,
-  area, number of parts).
+- GeoJSON is WGS84 in lon/lat order. Summarize large polygons (bbox, area,
+  number of parts). For a requested local GeoJSON file, use the returned
+  geometry from `get_boundary`. Ask before overwriting a file.
 - If no result matches, say so and show the closest candidates. Never
   substitute a different place silently.
 
@@ -104,26 +106,6 @@ For a wrong address match, ask permission to file a private `report_issue`.
 Include `request_id`, the operation name as `op`, the row index and what was
 wrong. Leave out raw addresses, coordinates and other personal details.
 
-For a missing feature or boundary error, search with `list_feedback`.
-If a matching item exists, ask before taking any action. You can
-`upvote_feedback` it and add the use case with `comment_on_feedback`.
-Otherwise, with the human's go-ahead, `request_feature` or `report_issue`
-(include the failing call's `request_id` and `op`). Issues are private.
-Feature requests are public. Omit credentials and personal data throughout.
-
-## CLI equivalents
-
-```bash
-npx @meterapp/geocode search "Alameda County"
-npx @meterapp/geocode get r396499 > alameda.geojson
-npx @meterapp/geocode reverse 37.8 -122.27
-npx @meterapp/geocode reverse-geocode --points '[[-77.03653,38.89768],[4.88514,52.36]]'
-npx @meterapp/geocode reverse-boundaries-batch --points '[[-122.27,37.8],[13.405,52.52]]'
-npx @meterapp/geocode children r396499
-npx @meterapp/geocode get-coverage --country US --need street_addresses
-npx @meterapp/geocode geocode-addresses --addresses '["350 Fifth Avenue, New York, NY 10118"]' --country US
-npx @meterapp/geocode feedback --kind feature --q postcode
-npx @meterapp/geocode upvote 12
-npx @meterapp/geocode request "Export as Shapefile" --details "ArcGIS import"
-npx @meterapp/geocode report "get_boundary 500 for r62422" --request-id req_… --op get_boundary
-```
+For other feedback use the geocode-feedback skill. Keep request IDs in
+private reports. Show the proposed text and audience and get approval for
+each submission, vote or comment. Feature requests are public.

@@ -17,7 +17,7 @@ Only when the human asked to buy or upgrade (a 402 alone is not consent):
    areas, requests a minute, API keys), features and `checkout_url`. Say which
    fits their usage (`get_account` shows this month's units left and what the
    next plan adds, if signed in).
-2. `create_checkout_link` with `{"plan": "pro"}` or `{"plan": "business"}`.
+2. `create_checkout_link` with the requested plan from `get_pricing`.
    - With a key or a signed-in connector: `kind: "checkout"`, a Stripe Checkout
      page for that account (expires in 24 hours).
    - Without a key: `kind: "guest_checkout"`, a Stripe Checkout page that asks
@@ -26,18 +26,14 @@ Only when the human asked to buy or upgrade (a 402 alone is not consent):
      for someone who already has an account.
    - Already on a paid plan: `kind: "plan_change"`, a link that signs them in
      and opens a page confirming the switch with the prorated amount.
-3. Give the human the `url` as is, with the plan name and monthly price. Do not
+3. Give the human the `url` as is, with the plan, price and billing period. Do not
    open, shorten or pay it, and never ask for or forward card details.
 4. When they say it is done, `get_account`: `plan` is the new plan once
    Stripe confirmed the payment (usually seconds). New limits apply to every key
-   at once, so retry what hit the quota.
+   at once. Confirm they still want the original task before retrying.
 
-From a terminal: `npx @meterapp/geocode upgrade --plan pro` opens the same
-Checkout (prints JSON with the `url` when not in a terminal; works without a
-key). `geocode pricing` and `geocode account` print the plans and the account.
-Yearly billing: add `"yearly": true` (CLI `--yearly`) for ten months' price
-once a year (two months free); `get_pricing` shows `price.yearly` and
-`checkout_url_yearly`. Monthly is the default; say which one you are sending.
+For yearly billing include `"yearly": true` only when the human requests it.
+`get_pricing` shows `price.yearly` and `checkout_url_yearly`. Monthly is the default.
 
 ## Managing a plan
 

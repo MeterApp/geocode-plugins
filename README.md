@@ -10,6 +10,11 @@ it, test points against it, merge several, or describe an area in plain words
 
 Free to start: searching costs nothing, and the Free plan needs no card.
 
+The plugin uses [Geocode AI's hosted tools](#what-it-sends-and-fetches).
+Lookups send the locations you choose. Described areas use Anthropic's Claude
+API. File exports create permanent public links, including exports of several
+places in one file.
+
 ## Install
 
 **Claude Code**, in one step:
@@ -31,11 +36,9 @@ in again if needed. In Codex, run `codex mcp login geocode` once after
 installing (see below). Antigravity, Cursor and the Claude and ChatGPT apps
 sign in the same way from their connector settings.
 
-On a machine without a browser, sign in with `npx @meterapp/geocode login`, or
-add the server yourself with `claude mcp add` and your own key as shown at
-https://geocodeai.dev/docs/mcp#claude. For scripts, CI and code, create an API
-key in the [dashboard](https://geocodeai.dev/dashboard/keys?ref=plugin) and keep
-it as a secret in that environment; the plugin never uses it.
+The plugin needs no separate CLI or API key. For headless scripts and CI,
+see the [CLI guide](https://geocodeai.dev/docs/cli?ref=plugin). The standalone
+CLI's login saves a key on that machine and does not sign the plugin in.
 
 **Codex**
 
@@ -60,9 +63,8 @@ Antigravity reads the server from `mcp_config.json` and the skills from
 `skills/`. The first Geocode AI tool call opens the browser sign-in (free),
 and Antigravity keeps the connection.
 
-**Cursor and others**: point the MCP config at
-`https://geocodeai.dev/mcp/account`, or run
-`npx @meterapp/geocode install` to configure Claude Code, Codex and Cursor at once.
+**Cursor and others** can connect to `https://geocodeai.dev/mcp/account`
+in the host's MCP settings. Choose only the host you want to configure.
 
 ## What is inside
 
@@ -72,7 +74,7 @@ and Antigravity keeps the connection.
 | `geocode-areas` | A polygon from a plain-language description or a contract clause |
 | `geocode-api` | Writing code against the REST API, the CLI or MCP |
 | `geocode-billing` | Prices, your plan and usage, checkout and billing-portal links to upgrade or manage it |
-| `geocode-feedback` | Report bugs with the failing request attached, request features, upvote, follow up, and read or post reviews |
+| `geocode-feedback` | Report bugs by request ID, request features, upvote, follow up, and read or post reviews |
 | `geocode-teams` | Your organization, its members and teams, and the shared file library: save a boundary export and share it with a team |
 
 Plus the hosted MCP server (`.mcp.json`, and `mcp_config.json` for Antigravity),
@@ -108,15 +110,24 @@ Popular pages:
 
 ## What it sends and fetches
 
-The plugin has no local code: its skills are instructions, and every tool call
-goes to the hosted MCP server at `https://geocodeai.dev/mcp` over HTTPS. A call
-sends the tool's arguments (place names, boundary ids, coordinates, an area
-description) plus the sign-in token your agent holds, and returns boundary
-metadata, GeoJSON polygons, download links for exports, or account details.
+The plugin bundles six skills and one remote MCP connection. There are no
+install hooks or local server processes. Your host handles browser sign-in
+and keeps the OAuth connection. Geocode AI uses Supabase Auth to issue and
+verify access tokens. The host sends the token, the integration label
+`plugin` and tool arguments to `https://geocodeai.dev/mcp/account` over HTTPS.
+The server supplies tool definitions and workflow guidance during MCP setup.
+For integration work, the API skill can consult the public schemas at
+`https://geocodeai.dev/v1` and `https://geocodeai.dev/openapi.json` without
+credentials. It includes examples for server-side code and an existing CLI.
+The plugin needs neither to run. The repository's GitHub Actions workflow
+installs test clients on CI runners only.
 
-- Boundary lookups are served from Geocode AI's cache of OpenStreetMap and
-  Overture Maps data; the cache keeps no link to who asked. Points sent to
-  `contains_points`, `reverse_boundaries_batch` and `reverse_geocode` are not stored.
+- Lookups send the selected place names, boundary IDs, addresses or points.
+  Geocode AI caches boundary data and records normalized boundary searches
+  to measure coverage. A signed-in search with no match can be linked to
+  your account to notify you when the boundary is available.
+  Points sent to `contains_points`, `reverse_boundaries_batch` and
+  `reverse_geocode` are not stored.
 - Check `get_coverage` with a country code first. Add `need=street_addresses`
   for an actual address lookup. Missing coverage checks help prioritize imports.
 - Use `reverse_geocode` for the nearest street address to a point. Results include distance
@@ -126,15 +137,22 @@ metadata, GeoJSON polygons, download links for exports, or account details.
   text goes to public Nominatim. Search results can be cached by address
   without an account identifier. The skill tells the agent to
   send only addresses you asked it to locate.
-- Area descriptions are sent to Anthropic's Claude API to plan the area and are
-  not kept after the run.
-- For each call the service records the operation, units used and timing
-  against your account, for usage and billing.
-- Account tools read or change only your own organization (API keys, files,
-  feedback); billing tools return Stripe links that a person opens in a browser.
-  No tool takes card details or charges a card.
-- The plugin does no authentication of its own: the host signs you in with
-  your browser and sends its own token to the Geocode MCP server.
+- For `create_area`, Geocode AI sends the description and any country, source
+  or seed point you include to Anthropic's Claude API. The area agent can
+  search and read public pages to resolve place names. Share only the
+  geographic wording you want processed.
+- Inline maps can request tiles from `tile.openstreetmap.org` for the
+  displayed region. Exports and saved boundary files have permanent public
+  download URLs. Restricting a library entry limits who sees it in the
+  organization. Anyone with the download link can still open the file.
+- The service records signed-in connections and tool usage, including the
+  operation, resource ID when available, units used and timing. Depending on
+  your role, tools can create or revoke API keys and change files or sharing
+  permissions. Creating a key returns the secret once to the calling host.
+  Billing tools return links for you to open. You confirm any purchase on Stripe.
+- Feedback sends the details you approve to Geocode AI. Issues start private
+  to you and staff. Feature requests, public comments and published reviews
+  are visible to others. Filing, voting or commenting can trigger emails.
 
 Privacy policy: https://geocodeai.dev/privacy · Terms: https://geocodeai.dev/terms
 

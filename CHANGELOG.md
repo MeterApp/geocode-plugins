@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.4
+
+- Use the connected MCP tools without installing packages or changing other
+  clients. The API example sends keys only to Geocode AI and rejects redirects.
+- Ask before sending a geographic excerpt from a document, publishing a
+  permanent export link or submitting feedback. Restrict new team library
+  entries to the requested audience. Explain what goes to each service.
+- The six skills, OAuth connection and tool set are unchanged in scope.
+
 ## 0.7.3
 
 - The boundaries skill gets several polygons as one file with `export_boundaries` instead of one
@@ -120,10 +129,8 @@
 - Claude Code: the optional API key setting is gone and the plugin no longer
   sends a key header. If you saved a key there, Claude Code ignores it from
   this version on; the first tool call opens the browser sign-in (or run `/mcp`
-  and choose Authenticate). Your key keeps working for code and CI. On a
-  machine without a browser, run `npx @meterapp/geocode login`, or add the
-  server yourself with `claude mcp add` and your key as shown at
-  https://geocodeai.dev/docs/mcp#claude.
+  and choose Authenticate). Your key keeps working for code and CI. The
+  separate headless CLI sign-in saves a key for the CLI only.
 - The structure check moved out of the plugin into the Geocode AI source
   repository, so the plugin ships no scripts.
 

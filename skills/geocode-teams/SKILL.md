@@ -25,20 +25,26 @@ most people nothing changes.
 - `get_account`: `org` (id, slug, name, personal), `role`, and the plan and
   units of that organization.
 - `list_orgs`: every organization the person is in (with a key: just the key's).
-  To act in another, the human approves a new key there (`geocode login`
-  asks which organization) or connects the app again and picks it.
+  To act in another, the human reconnects the app and picks the organization.
 
 ## Handing a boundary to the team
 
-1. Find the boundary as usual (`search_boundaries`, then its id).
-2. `list_files` first: someone may have saved it already; reuse that entry.
-3. `save_file` with `{"boundary_id": "r62422", "format": "geojson",
-   "detail": "medium"}` (1 unit). `visibility: "org"` (default) lets every
-   member see it; `"restricted"` keeps it to the creator, admins and shares.
-4. `list_teams` for the team's slug, then `share_file` with `{"id": "<file
-   id>", "team": "gis", "access": "read"}` (or `"user": "<email>"` for one
-   member from `list_members`). Sharing again changes the access.
-5. Give the human the file's `url` (a permanent CDN link) and say who can see it.
+1. Confirm the organization, requested audience and access level. Explain that
+   the library controls discovery and editing. Saving creates a permanent
+   public download URL that anyone with the link can open. Get approval for
+   this before saving. Never grant access just because someone asked for a map.
+2. Find the boundary and check `list_files` for an existing entry.
+3. For a new file use `save_file` with `{"boundary_id": "r62422",
+   "format": "geojson", "detail": "medium", "visibility": "restricted"}`.
+   This limits the library entry to the creator, admins and explicit shares.
+   Use the `"org"` default only if everyone in the organization should see it.
+4. Saving can return an existing entry unchanged. Check the actual visibility
+   and grants with `get_file`. If they differ from what was requested, stop
+   and ask before changing existing access.
+5. For an approved share use `list_teams` for the team slug, then `share_file`
+   with `{"id": "<file id>", "team": "gis", "access": "read"}` or the
+   requested member's user ID. Sharing again changes the access.
+6. Give the human the file's `url` and distinguish library access from link access.
 
 `get_file` shows a file's shares when you can manage it; `unshare_file` removes
 one by its grant id; `update_file` renames it or changes its visibility.
@@ -53,7 +59,3 @@ one by its grant id; `update_file` renames it or changes its visibility.
   No tool does them; never try to work around that.
 - `list_invites` and `list_audit_log` are for admins: who was invited, and who
   changed what (members, roles, keys, billing, shares) and when.
-
-From a terminal: `geocode whoami` names the organization and role;
-`geocode orgs`, `geocode members`, `geocode teams`, `geocode files`,
-`geocode save <id>` and `geocode share <file id> --team <slug>`.
