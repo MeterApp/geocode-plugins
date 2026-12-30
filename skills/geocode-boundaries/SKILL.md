@@ -79,8 +79,9 @@ comes back. Reuse ids already in the conversation instead of searching again.
 
 ## Costs and limits
 
-Searching and browsing (search, children) are free. A polygon or a
-`contains_points` batch costs one unit. Reverse lookups cost one unit per
+Searching and browsing (search, children) are free. A polygon
+costs one unit. `contains_points` is charged by how many points you send, so
+a large batch costs more than one unit. Reverse lookups cost one unit per
 point, including repeated points and misses. `geocode_addresses` is charged per address. Call `get_pricing` for current plans; never
 quote prices from memory. The plugin uses host sign-in. If a call returns
 `unauthorized`, ask the human to reconnect. In Claude Code, `/mcp` opens

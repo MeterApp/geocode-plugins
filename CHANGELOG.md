@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.5
+
+- The boundaries skill no longer says every `contains_points` batch costs one unit: the charge follows the number of points.
+
 ## 0.7.4
 
 - Use the connected MCP tools without installing packages or changing other
