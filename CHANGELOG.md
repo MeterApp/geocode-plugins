@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.6
+
+- The boundaries skill explains `unread` address lines: the rest of the list is answered, and unread lines are not charged.
+
 ## 0.7.5
 
 - The boundaries skill no longer says every `contains_points` batch costs one unit: the charge follows the number of points.

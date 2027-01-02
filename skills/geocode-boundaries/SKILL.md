@@ -40,8 +40,8 @@ unsupported list. Only the country is needed to check availability.
    country, state, county and city containing it, with ids for `get_boundary`.
    `search_boundaries` does not geocode an address: never call it per address.
    Include a street number and put the town after a comma. Check each status.
-   Only `found` identifies an address or place point. A missing index can
-   fail the whole list without a charge. Use coordinates if available.
+   Only `found` identifies an address or place point. An `unread`
+   line could not be read and is not charged: correct it and send only that line again. Use coordinates if available.
 3. **Coordinates → nearest street address.** Use `reverse_geocode` with
    `points` in [longitude, latitude] order, even for one point. Include
    `country` to restrict the search to one country or `max_distance_m` to limit
@@ -82,7 +82,7 @@ comes back. Reuse ids already in the conversation instead of searching again.
 Searching and browsing (search, children) are free. A polygon
 costs one unit. `contains_points` is charged by how many points you send, so
 a large batch costs more than one unit. Reverse lookups cost one unit per
-point, including repeated points and misses. `geocode_addresses` is charged per address. Call `get_pricing` for current plans; never
+point, including repeated points and misses. `geocode_addresses` is charged per address, except `unread` ones. Call `get_pricing` for current plans; never
 quote prices from memory. The plugin uses host sign-in. If a call returns
 `unauthorized`, ask the human to reconnect. In Claude Code, `/mcp` opens
 the connection settings. In Codex the human runs `codex mcp login geocode`
